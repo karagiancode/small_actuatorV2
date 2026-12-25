@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>small_actuator_v2_description</name>
+  <version>0.1.0</version>
+  <description>small_actuatorV2 arm: URDF from CAD, Gazebo Harmonic + ros2_control load tests</description>
+  <maintainer email="karagiancode@users.noreply.github.com">Vasileios Karagiannidis</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>gz_ros2_control</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>effort_controllers</exec_depend>
+  <exec_depend>ros2controlcli</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

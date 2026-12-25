@@ -1,0 +1,497 @@
+{
+ "links": {
+  "base_link": {
+   "mass": 0.5988496030445116,
+   "com": [
+    0.0024655246995901555,
+    0.02620087728974082,
+    0.033677446682711276
+   ],
+   "ixx": 0.0004417346606793924,
+   "iyy": 0.00044294872489604036,
+   "izz": 0.0003543627373205637,
+   "ixy": -3.0464895508153235e-08,
+   "ixz": -2.671454025809652e-07,
+   "iyz": -6.99875966323134e-07,
+   "frame_mm": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "yaw_link": {
+   "mass": 0.6010215052666731,
+   "com": [
+    -0.030602848075721126,
+    -0.05925089181241293,
+    0.04457104495024885
+   ],
+   "ixx": 0.0005617982046927772,
+   "iyy": 0.0004635381675995604,
+   "izz": 0.0007715307181131515,
+   "ixy": -0.00020767075737105484,
+   "ixz": 4.5486964598016355e-05,
+   "iyz": 7.671988368449774e-05,
+   "frame_mm": [
+    2.5,
+    26.2,
+    66.0
+   ]
+  },
+  "l1_link": {
+   "mass": 0.08746325016633953,
+   "com": [
+    0.015401042203604207,
+    0.012141476959064992,
+    0.006902527788690378
+   ],
+   "ixx": 5.0168189246320476e-05,
+   "iyy": 6.172191972903397e-05,
+   "izz": 8.056842408413342e-05,
+   "ixy": -1.2603608808356455e-05,
+   "ixz": -7.416228243365367e-06,
+   "iyz": -1.585692070199724e-05,
+   "frame_mm": [
+    46.0,
+    26.2,
+    113.1
+   ]
+  },
+  "l2_link": {
+   "mass": 0.08025797655597346,
+   "com": [
+    -0.016082275264858,
+    0.03391776719154466,
+    -0.012372195883920795
+   ],
+   "ixx": 5.6481296495885085e-05,
+   "iyy": 6.413635201137207e-05,
+   "izz": 9.80241117681885e-05,
+   "ixy": 3.649915858214689e-05,
+   "ixz": -1.3279375268877345e-05,
+   "iyz": 1.4195951275904008e-05,
+   "frame_mm": [
+    46.0,
+    78.2,
+    143.1
+   ]
+  },
+  "wrist_link": {
+   "mass": 0.04741081586542085,
+   "com": [
+    0.0002665568478237574,
+    0.030164299661736577,
+    -0.026352014799161622
+   ],
+   "ixx": 3.8534160734378926e-05,
+   "iyy": 2.320620817489464e-05,
+   "izz": 2.1345892761254615e-05,
+   "ixy": -9.882179278982903e-07,
+   "ixz": 2.270616660085835e-06,
+   "iyz": 1.345543178058051e-05,
+   "frame_mm": [
+    46.0,
+    134.6,
+    122.6
+   ]
+  }
+ },
+ "bom": [
+  {
+   "link": "base_link",
+   "part": "nema 17 the looooong way",
+   "top": "nema 17 the looooong way",
+   "grams": 500.0
+  },
+  {
+   "link": "yaw_link",
+   "part": "nema 17 the looooong way",
+   "top": "nema 17 the looooong way",
+   "grams": 500.0
+  },
+  {
+   "link": "l1_link",
+   "part": "Metal Rod",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 0.4
+  },
+  {
+   "link": "l1_link",
+   "part": "SOLID",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 0.2
+  },
+  {
+   "link": "l1_link",
+   "part": "Wires",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 0.2
+  },
+  {
+   "link": "l1_link",
+   "part": "SOLID",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 2.8
+  },
+  {
+   "link": "l1_link",
+   "part": "SOLID",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 33.4
+  },
+  {
+   "link": "l2_link",
+   "part": "Metal Rod",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 0.4
+  },
+  {
+   "link": "l2_link",
+   "part": "SOLID",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 0.2
+  },
+  {
+   "link": "l2_link",
+   "part": "Wires",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 0.2
+  },
+  {
+   "link": "l2_link",
+   "part": "SOLID",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 2.8
+  },
+  {
+   "link": "l2_link",
+   "part": "SOLID",
+   "top": "_28BYJ-48+Stepper+Motor.dbc9e391-d2c8-43",
+   "grams": 33.4
+  },
+  {
+   "link": "base_link",
+   "part": "P01 Base Bottom Plate",
+   "top": "P01 Base Bottom Plate",
+   "grams": 28.1
+  },
+  {
+   "link": "base_link",
+   "part": "P02 Base Deck",
+   "top": "P02 Base Deck",
+   "grams": 28.8
+  },
+  {
+   "link": "base_link",
+   "part": "P03 Base Post (x4)",
+   "top": "P03 Base Post (x4)",
+   "grams": 3.7
+  },
+  {
+   "link": "base_link",
+   "part": "P03 Base Post (x4)",
+   "top": "P03 Base Post (x4)",
+   "grams": 3.7
+  },
+  {
+   "link": "base_link",
+   "part": "P03 Base Post (x4)",
+   "top": "P03 Base Post (x4)",
+   "grams": 3.7
+  },
+  {
+   "link": "base_link",
+   "part": "P03 Base Post (x4)",
+   "top": "P03 Base Post (x4)",
+   "grams": 3.7
+  },
+  {
+   "link": "base_link",
+   "part": "P04 Ring Gear 57T (housing + slide ring)",
+   "top": "P04 Ring Gear 57T (housing + slide ring)",
+   "grams": 23.9
+  },
+  {
+   "link": "base_link",
+   "part": "P05 Sun Gear 15T",
+   "top": "P05 Sun Gear 15T",
+   "grams": 2.1
+  },
+  {
+   "link": "yaw_link",
+   "part": "P06 Planet Gear 21T (x3)",
+   "top": "P06 Planet Gear 21T (x3)",
+   "grams": 3.5
+  },
+  {
+   "link": "yaw_link",
+   "part": "P06 Planet Gear 21T (x3)",
+   "top": "P06 Planet Gear 21T (x3)",
+   "grams": 3.5
+  },
+  {
+   "link": "yaw_link",
+   "part": "P06 Planet Gear 21T (x3)",
+   "top": "P06 Planet Gear 21T (x3)",
+   "grams": 3.5
+  },
+  {
+   "link": "yaw_link",
+   "part": "P07 Turntable (planet carrier)",
+   "top": "P07 Turntable (planet carrier)",
+   "grams": 26.2
+  },
+  {
+   "link": "yaw_link",
+   "part": "P08 Shoulder Block",
+   "top": "P08 Shoulder Block",
+   "grams": 42.1
+  },
+  {
+   "link": "yaw_link",
+   "part": "625ZZ bearing 5x16x5",
+   "top": "625ZZ bearing 5x16x5",
+   "grams": 0.8
+  },
+  {
+   "link": "yaw_link",
+   "part": "625ZZ bearing 5x16x5",
+   "top": "625ZZ bearing 5x16x5",
+   "grams": 0.8
+  },
+  {
+   "link": "l1_link",
+   "part": "625ZZ bearing 5x16x5",
+   "top": "625ZZ bearing 5x16x5",
+   "grams": 0.8
+  },
+  {
+   "link": "base_link",
+   "part": "625ZZ bearing 5x16x5",
+   "top": "625ZZ bearing 5x16x5",
+   "grams": 0.8
+  },
+  {
+   "link": "l1_link",
+   "part": "P09 Spacer 5.3x9x3.6",
+   "top": "P09 Spacer 5.3x9x3.6",
+   "grams": 0.2
+  },
+  {
+   "link": "yaw_link",
+   "part": "P10 Shoulder Belt Cover",
+   "top": "P10 Shoulder Belt Cover",
+   "grams": 12.8
+  },
+  {
+   "link": "l1_link",
+   "part": "M5 threaded rod - shoulder (L=47)",
+   "top": "M5 threaded rod - shoulder (L=47)",
+   "grams": 6.5
+  },
+  {
+   "link": "l1_link",
+   "part": "GT2 60T pulley 5mm bore",
+   "top": "GT2 60T pulley 5mm bore",
+   "grams": 5.4
+  },
+  {
+   "link": "yaw_link",
+   "part": "GT2 20T pulley 5mm bore (shoulder)",
+   "top": "GT2 20T pulley 5mm bore (shoulder)",
+   "grams": 1.0
+  },
+  {
+   "link": "yaw_link",
+   "part": "GT2 closed belt 220mm (shoulder)",
+   "top": "GT2 closed belt 220mm (shoulder)",
+   "grams": 1.4
+  },
+  {
+   "link": "l1_link",
+   "part": "P11 Encoder Magnet Cap",
+   "top": "P11 Encoder Magnet Cap",
+   "grams": 0.4
+  },
+  {
+   "link": "l1_link",
+   "part": "Diametric magnet 6x2.5",
+   "top": "Diametric magnet 6x2.5",
+   "grams": 0.1
+  },
+  {
+   "link": "l1_link",
+   "part": "P12 L1 Upper Arm",
+   "top": "P12 L1 Upper Arm",
+   "grams": 19.2
+  },
+  {
+   "link": "l2_link",
+   "part": "P14 L2 Forearm",
+   "top": "P14 L2 Forearm",
+   "grams": 16.7
+  },
+  {
+   "link": "l2_link",
+   "part": "M5 threaded rod - elbow (L=79)",
+   "top": "M5 threaded rod - elbow (L=79)",
+   "grams": 12.2
+  },
+  {
+   "link": "l2_link",
+   "part": "P13 Spacer 5.3x9x4.9",
+   "top": "P13 Spacer 5.3x9x4.9",
+   "grams": 0.3
+  },
+  {
+   "link": "l2_link",
+   "part": "P15 Spacer 5.3x9x21.9",
+   "top": "P15 Spacer 5.3x9x21.9",
+   "grams": 1.1
+  },
+  {
+   "link": "l2_link",
+   "part": "GT2 48T pulley 5mm bore",
+   "top": "GT2 48T pulley 5mm bore",
+   "grams": 4.6
+  },
+  {
+   "link": "l1_link",
+   "part": "GT2 12T pulley 5mm bore",
+   "top": "GT2 12T pulley 5mm bore",
+   "grams": 0.8
+  },
+  {
+   "link": "l1_link",
+   "part": "GT2 closed belt 160mm (elbow)",
+   "top": "GT2 closed belt 160mm (elbow)",
+   "grams": 1.0
+  },
+  {
+   "link": "l1_link",
+   "part": "P16 Elbow Belt Cover",
+   "top": "P16 Elbow Belt Cover",
+   "grams": 12.2
+  },
+  {
+   "link": "l2_link",
+   "part": "P17 Wrist Motor Cap",
+   "top": "P17 Wrist Motor Cap",
+   "grams": 7.2
+  },
+  {
+   "link": "l1_link",
+   "part": "Microswitch mini 20x10x6.4 (elbow home)",
+   "top": "Microswitch mini 20x10x6.4 (elbow home)",
+   "grams": 1.1
+  },
+  {
+   "link": "wrist_link",
+   "part": "P18 Wrist Roll Bracket",
+   "top": "P18 Wrist Roll Bracket",
+   "grams": 7.6
+  },
+  {
+   "link": "base_link",
+   "part": "ISO 4762 M3x6",
+   "top": "ISO 4762 M3x6",
+   "grams": 0.1
+  },
+  {
+   "link": "l2_link",
+   "part": "Microswitch mini 20x10x6.4 (wrist home)",
+   "top": "Microswitch mini 20x10x6.4 (wrist home)",
+   "grams": 1.1
+  },
+  {
+   "link": "l1_link",
+   "part": "P25 L1 Cable Duct",
+   "top": "P25 L1 Cable Duct",
+   "grams": 1.6
+  },
+  {
+   "link": "l1_link",
+   "part": "P26 L1 Duct Lid",
+   "top": "P26 L1 Duct Lid",
+   "grams": 1.1
+  },
+  {
+   "link": "yaw_link",
+   "part": "AS5600 holder",
+   "top": "AS5600 holder",
+   "grams": 5.4
+  },
+  {
+   "link": "wrist_link",
+   "part": "MG90servo_body",
+   "top": "MG90servo_assembly",
+   "grams": 12.5
+  },
+  {
+   "link": "wrist_link",
+   "part": "MG90servo_shaft",
+   "top": "MG90servo_assembly",
+   "grams": 0.1
+  },
+  {
+   "link": "wrist_link",
+   "part": "MG90servo_gear",
+   "top": "MG90servo_assembly",
+   "grams": 0.8
+  },
+  {
+   "link": "wrist_link",
+   "part": "MG90servo_body",
+   "top": "MG90servo_assembly",
+   "grams": 12.5
+  },
+  {
+   "link": "wrist_link",
+   "part": "MG90servo_shaft",
+   "top": "MG90servo_assembly",
+   "grams": 0.1
+  },
+  {
+   "link": "wrist_link",
+   "part": "MG90servo_gear",
+   "top": "MG90servo_assembly",
+   "grams": 0.8
+  },
+  {
+   "link": "wrist_link",
+   "part": "P20 Finger A + gear 14T (servo)",
+   "top": "P20 Finger A + gear 14T (servo)",
+   "grams": 3.2
+  },
+  {
+   "link": "wrist_link",
+   "part": "P21 Finger B + gear 14T (idler)",
+   "top": "P21 Finger B + gear 14T (idler)",
+   "grams": 2.6
+  },
+  {
+   "link": "wrist_link",
+   "part": "P22 Spacer M3 3.2x5.6x8",
+   "top": "P22 Spacer M3 3.2x5.6x8",
+   "grams": 0.2
+  },
+  {
+   "link": "wrist_link",
+   "part": "M2x6 self-tapping (servo horn) (1)",
+   "top": "M2x6 self-tapping (servo horn) (1)",
+   "grams": 0.1
+  },
+  {
+   "link": "wrist_link",
+   "part": "ISO 10511 M3 nylock nut",
+   "top": "ISO 10511 M3 nylock nut",
+   "grams": 0.1
+  },
+  {
+   "link": "wrist_link",
+   "part": "SOLID",
+   "top": "SOLID",
+   "grams": 6.8
+  }
+ ]
+}

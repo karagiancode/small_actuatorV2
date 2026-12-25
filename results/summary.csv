@@ -1,0 +1,20 @@
+tool,joint_tested,payload_g,joint_torque_limit_Nm,max_hold_error_deg,rms_hold_error_deg,mean_hold_torque_Nm,within_2deg,run_file
+gripper,wrist,10,0.034,0.31,0.08,0.026,yes,t2_gripper_10g.csv
+gripper,wrist,15,0.034,0.23,0.07,0.031,yes,t2_gripper_15g.csv
+gripper,wrist,20,0.034,88.72,64.35,0.034,no,t2_gripper_20g.csv
+gripper,shoulder,440,1.08,1.28,0.43,1.036,yes,t2_iso_shoulder_440g.csv
+gripper,shoulder,460,1.08,8.82,4.44,1.08,no,t2_iso_shoulder_460g.csv
+gripper,elbow,30,0.1224,1.96,0.44,0.117,yes,t2_iso_elbow_30g.csv
+gripper,elbow,35,0.1224,28.72,18.23,0.122,no,t2_iso_elbow_35g.csv
+hook,elbow,100,0.1224,0.21,0.06,0.093,yes,t2hook_stock_100g.csv
+hook,elbow,130,0.1224,0.65,0.17,0.11,yes,t2hook_stock_130g.csv
+hook,elbow,145,0.1224,22.95,8.85,0.118,no,t2hook_stock_145g.csv
+hook,elbow,160,0.1224,52.48,38.79,0.122,no,t2hook_stock_160g.csv
+hook,elbow,200,0.1224,70.74,56.22,0.122,no,t2hook_stock_200g.csv
+hook,elbow,500,0.1224,102.53,87.02,0.122,no,t2hook_stock_500g.csv
+hook,shoulder,500,1.08,0.2,0.05,0.687,yes,t2hook_shoulder040_500g.csv
+hook,shoulder,800,1.08,0.18,0.05,1.04,yes,t2hook_shoulder040_800g.csv
+hook,shoulder,850,1.08,14.76,7.85,1.08,no,t2hook_shoulder040_850g.csv
+hook,shoulder,450,0.702,0.17,0.04,0.629,yes,t2hook_shoulder026_450g.csv
+hook,shoulder,500,0.702,0.21,0.05,0.687,yes,t2hook_shoulder026_500g.csv
+hook,"whole arm, elbow 1.35 N m",500,1.35,0.34,0.1,0.333,yes,t2hook_elbow135_500g.csv

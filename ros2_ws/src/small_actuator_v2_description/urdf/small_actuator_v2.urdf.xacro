@@ -1,0 +1,179 @@
+<?xml version="1.0"?>
+<!-- generated from small_actuatorV2.step; zero pose = CAD pose: shoulder +30 deg, elbow -50 deg, wrist ~-35 deg from straight: link frames are world-aligned at the joint axes; zero pose = CAD pose (arm horizontal) -->
+<robot name="small_actuator_v2" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="payload" default="0.0"/>
+  <!-- tool: gripper = wrist + gripper as drawn; hook = wrist and gripper removed, fixed 10 g hook on the wrist axis at the end of L2 -->
+  <xacro:arg name="tool" default="gripper"/>
+  <xacro:property name="tool" value="$(arg tool)"/>
+  <xacro:arg name="init_shoulder" default="-2.0944"/>
+  <xacro:arg name="yaw_effort" default="-1"/>
+  <xacro:arg name="shoulder_effort" default="-1"/>
+  <xacro:arg name="elbow_effort" default="-1"/>
+  <xacro:arg name="wrist_effort" default="-1"/>
+  <xacro:property name="payload" value="$(arg payload)"/>
+  <xacro:property name="init_shoulder" value="$(arg init_shoulder)"/>
+  <!-- motor assumptions: NEMA17 60 mm body, usable running torque; 28BYJ-48 5V pull-in torque -->
+  <xacro:property name="nema_torque" value="0.40"/>
+  <xacro:property name="byj_torque" value="0.034"/>
+  <xacro:property name="byj_speed" value="1.57"/>
+  <xacro:property name="belt_ratio" value="4.0"/>
+  <xacro:property name="belt_eff" value="0.9"/>
+  <!-- small_actuator_v2: printed planetary 15/21/57 = 4.8:1 (printed-gear efficiency ~0.7); shoulder GT2 20T->60T = 3:1 -->
+  <xacro:property name="planet_ratio" value="4.8"/>
+  <xacro:property name="planet_eff" value="0.7"/>
+  <xacro:property name="sh_ratio" value="3.0"/>
+  <xacro:property name="sh_eff" value="0.9"/>
+  <link name="world"/>
+  <joint name="world_fixed" type="fixed"><parent link="world"/><child link="base_link"/></joint>
+
+  <link name="base_link">
+    <visual>
+      <geometry><mesh filename="package://small_actuator_v2_description/meshes/base_link.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pla"><color rgba="0.15 0.15 0.15 1"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0.002466 0.026201 0.033677" rpy="0 0 0"/>
+      <mass value="0.598850"/>
+      <inertia ixx="4.4173e-04" iyy="4.4295e-04" izz="3.5436e-04" ixy="-3.0465e-08" ixz="-2.6715e-07" iyz="-6.9988e-07"/>
+    </inertial>
+  </link>
+
+  <link name="yaw_link">
+    <visual>
+      <geometry><mesh filename="package://small_actuator_v2_description/meshes/yaw_link.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pla"><color rgba="0.15 0.15 0.15 1"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.030603 -0.059251 0.044571" rpy="0 0 0"/>
+      <mass value="0.601022"/>
+      <inertia ixx="5.6180e-04" iyy="4.6354e-04" izz="7.7153e-04" ixy="-2.0767e-04" ixz="4.5487e-05" iyz="7.6720e-05"/>
+    </inertial>
+  </link>
+
+  <link name="l1_link">
+    <visual>
+      <geometry><mesh filename="package://small_actuator_v2_description/meshes/l1_link.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pla"><color rgba="0.15 0.15 0.15 1"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0.015401 0.012141 0.006903" rpy="0 0 0"/>
+      <mass value="0.087463"/>
+      <inertia ixx="5.0168e-05" iyy="6.1722e-05" izz="8.0568e-05" ixy="-1.2604e-05" ixz="-7.4162e-06" iyz="-1.5857e-05"/>
+    </inertial>
+  </link>
+
+  <link name="l2_link">
+    <visual>
+      <geometry><mesh filename="package://small_actuator_v2_description/meshes/l2_link.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pla"><color rgba="0.15 0.15 0.15 1"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="-0.016082 0.033918 -0.012372" rpy="0 0 0"/>
+      <mass value="0.080258"/>
+      <inertia ixx="5.6481e-05" iyy="6.4136e-05" izz="9.8024e-05" ixy="3.6499e-05" ixz="-1.3279e-05" iyz="1.4196e-05"/>
+    </inertial>
+  </link>
+
+<xacro:unless value="${tool == 'hook'}">
+  <link name="wrist_link">
+    <visual>
+      <geometry><mesh filename="package://small_actuator_v2_description/meshes/wrist_link.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pla"><color rgba="0.15 0.15 0.15 1"/></material>
+    </visual>
+    <inertial>
+      <origin xyz="0.000267 0.030164 -0.026352" rpy="0 0 0"/>
+      <mass value="0.047411"/>
+      <inertia ixx="3.8534e-05" iyy="2.3206e-05" izz="2.1346e-05" ixy="-9.8822e-07" ixz="2.2706e-06" iyz="1.3455e-05"/>
+    </inertial>
+  </link>
+</xacro:unless>
+<xacro:if value="${tool == 'hook'}">
+  <link name="wrist_link">
+    <visual><origin xyz="0 0 -0.012" rpy="0 0 0"/><geometry><cylinder radius="0.003" length="0.024"/></geometry></visual>
+    <inertial><mass value="0.010"/>
+      <inertia ixx="1e-6" iyy="1e-6" izz="1e-6" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+</xacro:if>
+
+  <joint name="yaw_joint" type="revolute">
+    <parent link="base_link"/><child link="yaw_link"/>
+    <origin xyz="0.00250 0.02620 0.06600" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.0" upper="3.0" effort="${$(arg yaw_effort) if $(arg yaw_effort) &gt; 0 else nema_torque * planet_ratio * planet_eff}" velocity="1.0"/>
+    <dynamics damping="0.002" friction="0.0"/>
+  </joint>
+
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="yaw_link"/><child link="l1_link"/>
+    <origin xyz="0.04350 0.00000 0.04710" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.4" upper="1.2" effort="${$(arg shoulder_effort) if $(arg shoulder_effort) &gt; 0 else nema_torque * sh_ratio * sh_eff}" velocity="1.5"/>
+    <dynamics damping="0.002" friction="0.0"/>
+  </joint>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="l1_link"/><child link="l2_link"/>
+    <origin xyz="0.00000 0.05200 0.03000" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.6" upper="2.4" effort="${$(arg elbow_effort) if $(arg elbow_effort) &gt; 0 else byj_torque * belt_ratio * belt_eff}" velocity="${byj_speed / belt_ratio}"/>
+    <dynamics damping="0.002" friction="0.0"/>
+  </joint>
+
+<xacro:unless value="${tool == 'hook'}">
+  <joint name="wrist_joint" type="revolute">
+    <parent link="l2_link"/><child link="wrist_link"/>
+    <origin xyz="0.00000 0.05640 -0.02050" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.6" upper="2.4" effort="${$(arg wrist_effort) if $(arg wrist_effort) &gt; 0 else byj_torque}" velocity="${byj_speed}"/>
+    <dynamics damping="0.002" friction="0.0"/>
+  </joint>
+</xacro:unless>
+<xacro:if value="${tool == 'hook'}">
+  <joint name="wrist_joint" type="fixed">
+    <parent link="l2_link"/><child link="wrist_link"/>
+    <origin xyz="0.00000 0.05640 -0.02050" rpy="0 0 0"/>
+  </joint>
+</xacro:if>
+
+  <link name="payload">
+    <inertial><mass value="${max(payload, 1e-4)}"/>
+      <inertia ixx="1e-7" iyy="1e-7" izz="1e-7" ixy="0" ixz="0" iyz="0"/></inertial>
+  </link>
+  <joint name="payload_fixed" type="fixed"><parent link="wrist_link"/><child link="payload"/>
+    <origin xyz="${'0 0 0' if tool == 'hook' else '0.0060 0.0454 -0.0726'}" rpy="0 0 0"/></joint>
+
+  <ros2_control name="small_actuator_v2_gz" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <joint name="yaw_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="shoulder_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"><param name="initial_value">${init_shoulder}</param></state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <joint name="elbow_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"><param name="initial_value">0.8727</param></state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    <xacro:unless value="${tool == 'hook'}">
+    <joint name="wrist_joint">
+      <command_interface name="effort"/>
+      <state_interface name="position"><param name="initial_value">0.6109</param></state_interface>
+      <state_interface name="velocity"/>
+      <state_interface name="effort"/>
+    </joint>
+    </xacro:unless>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find small_actuator_v2_description)/config/controllers${'_hook' if tool == 'hook' else ''}.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>

@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(small_actuator_v2_description)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf config launch meshes DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/load_test.py scripts/plot_run.py scripts/run_load_test.sh DESTINATION lib/${PROJECT_NAME})
+ament_package()
